@@ -2,7 +2,7 @@
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>INTERVAL</title>
     <link rel="icon" href="image/icon-512.png" type="image/png">
     <link rel="apple-touch-icon" href="image/icon-512.png">
@@ -48,7 +48,7 @@ body {
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   line-height: 1.4;
-  min-height: 100vh;
+  min-height: 100dvh;
   width: 100%;
   overflow-x: hidden;
   -webkit-user-select: none;
@@ -56,17 +56,32 @@ body {
 }
 
 body {
-  padding-bottom: 90px;
+  padding-bottom: calc(90px + env(safe-area-inset-bottom));
 }
 body.timer-active {
-  padding-bottom: 20px;
+  height: 100dvh;
+  overflow: hidden;
+  padding-bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+body.timer-active header { flex: 0 0 auto; }
+body.timer-active main {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 body.timer-active .tabs {
   display: none;
 }
 
 header {
-  padding: 16px;
+  padding-top: calc(16px + env(safe-area-inset-top));
+  padding-right: calc(16px + env(safe-area-inset-right));
+  padding-bottom: 16px;
+  padding-left: calc(16px + env(safe-area-inset-left));
   border-bottom: 1px solid var(--border);
   background: var(--bg);
   display: flex;
@@ -113,9 +128,9 @@ header h1 {
   gap: 4px;
   padding: 6px;
   position: fixed;
-  bottom: 12px;
-  left: 12px;
-  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  left: calc(12px + env(safe-area-inset-left));
+  right: calc(12px + env(safe-area-inset-right));
   background: rgba(255,255,255,0.62);
   backdrop-filter: blur(20px) saturate(160%);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
@@ -157,10 +172,32 @@ header h1 {
 .view {
   display: none;
   padding: 16px;
+  padding-left: calc(16px + env(safe-area-inset-left));
+  padding-right: calc(16px + env(safe-area-inset-right));
   gap: 16px;
 }
 .view.active {
   display: block;
+}
+body.timer-active #view-timer.active {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  padding-top: 10px;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+}
+body.timer-active #view-timer .timer-panel {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+body.timer-active #view-timer .timer-layout {
+  flex: 1;
+  min-height: 0;
 }
 
 .panel {
@@ -623,26 +660,30 @@ select:focus-visible {
 
 @media (orientation: landscape) {
   #view-timer.active {
-    padding: 10px 12px;
+    padding: 8px 12px;
+    padding-left: calc(12px + env(safe-area-inset-left));
+    padding-right: calc(12px + env(safe-area-inset-right));
   }
   #view-timer .timer-panel {
-    padding: 12px;
+    padding: 10px;
   }
   #view-timer .timer-layout {
     display: grid;
     grid-template-columns: 55% 45%;
-    gap: 16px;
+    gap: 12px;
     align-items: stretch;
-    min-height: calc(100vh - 150px);
+    height: 100%;
+    min-height: 0;
   }
   #view-timer .timer-left {
     display: flex;
     flex-direction: column;
     min-height: 0;
+    overflow: hidden;
   }
   #view-timer .guide-visual {
     flex: 1;
-    min-height: 120px;
+    min-height: 0;
   }
   #view-timer .guide-visual svg {
     width: min(100%, 320px);
@@ -653,14 +694,15 @@ select:focus-visible {
     flex-direction: column;
     justify-content: space-between;
     min-height: 0;
+    overflow: hidden;
   }
   #view-timer .timer-display {
-    padding: 8px 0;
+    padding: 4px 0;
     flex: 1;
     justify-content: center;
   }
   #view-timer .big-time {
-    font-size: clamp(2.5rem, 8vw, 5.5rem);
+    font-size: clamp(2.2rem, 7vw, 5rem);
   }
   #view-timer .timer-controls {
     margin-top: 8px;
@@ -668,6 +710,13 @@ select:focus-visible {
   #view-timer .timer-controls button {
     flex: 1;
     padding: 14px 10px;
+  }
+  #view-timer #btn-back-to-plan { padding: 10px; margin-top: 6px; }
+  #view-timer .guide-tip { font-size: 0.78rem; margin-top: 6px; }
+  #view-timer .demo-btn { margin-top: 6px; padding: 8px 10px; }
+  #view-timer .guide-meta { margin-bottom: 6px; }
+  body.timer-active #view-timer.active {
+    padding-bottom: calc(8px + env(safe-area-inset-bottom));
   }
 }
 
