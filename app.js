@@ -6,9 +6,9 @@
    ============================================================ */
 
 const DEFAULT_ACTIONS = [
-  { id: "a1", name: "深蹲", part: "腿", pose: "stand", exerciseSec: 40, restSec: 15, note: "" },
-  { id: "a2", name: "平板支撐", part: "核心", pose: "lie", exerciseSec: 30, restSec: 15, note: "" },
-  { id: "a3", name: "波比跳", part: "全身", pose: "stand", exerciseSec: 40, restSec: 20, note: "" }
+  { id: "a1", name: "深蹲", part: "腿", target: "LEG", pose: "stand", posture: "stand", exerciseSec: 40, restSec: 15, note: "", svgId: "squat", tip: "膝蓋朝腳尖，重心放腳跟", refUrl: "", refTime: 0 },
+  { id: "a2", name: "平板支撐", part: "核心", target: "CORE", pose: "prone", posture: "prone", exerciseSec: 30, restSec: 15, note: "", svgId: "plank", tip: "身體成一直線，核心收緊", refUrl: "", refTime: 0 },
+  { id: "a3", name: "波比跳", part: "全身", target: "FULL", pose: "stand", posture: "stand", exerciseSec: 40, restSec: 20, note: "", svgId: "", tip: "落地輕柔，節奏穩定", refUrl: "", refTime: 0 }
 ];
 
 const PHASE_PREP = "PREP";
@@ -20,6 +20,107 @@ const STATE_IDLE = "IDLE";
 const STATE_ACTIVE = "ACTIVE";
 const STATE_PAUSED = "PAUSED";
 const BUFFER_SEC = 6;
+
+const POSTURE_SVGS = {
+  stand: 
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <circle cx="60" cy="22" r="8" fill="none" stroke="currentColor" stroke-width="3"/>
+  <line x1="60" y1="30" x2="60" y2="68" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="60" y1="42" x2="40" y2="58" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="60" y1="42" x2="80" y2="58" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="60" y1="68" x2="48" y2="98" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="60" y1="68" x2="72" y2="98" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+</svg>,
+  lie: 
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <circle cx="28" cy="60" r="7" fill="none" stroke="currentColor" stroke-width="3"/>
+  <line x1="35" y1="62" x2="78" y2="62" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="78" y1="62" x2="98" y2="72" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="50" y1="62" x2="42" y2="78" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="70" y1="62" x2="74" y2="80" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="20" y1="84" x2="100" y2="84" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+</svg>,
+  prone: 
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <circle cx="28" cy="52" r="7" fill="none" stroke="currentColor" stroke-width="3"/>
+  <line x1="35" y1="55" x2="78" y2="58" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="45" y1="56" x2="38" y2="78" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="70" y1="58" x2="84" y2="78" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="38" y1="78" x2="84" y2="78" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <line x1="78" y1="58" x2="96" y2="66" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+</svg>,
+  kneel: 
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <circle cx="58" cy="26" r="8" fill="none" stroke="currentColor" stroke-width="3"/>
+  <line x1="58" y1="34" x2="58" y2="66" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="58" y1="44" x2="42" y2="58" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="58" y1="44" x2="74" y2="58" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="58" y1="66" x2="50" y2="86" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="50" y1="86" x2="72" y2="86" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="58" y1="66" x2="72" y2="86" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="40" y1="92" x2="82" y2="92" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+</svg>,
+  sit: 
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <circle cx="52" cy="28" r="8" fill="none" stroke="currentColor" stroke-width="3"/>
+  <line x1="52" y1="36" x2="52" y2="66" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="52" y1="46" x2="72" y2="56" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="52" y1="66" x2="78" y2="66" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="78" y1="66" x2="88" y2="90" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="52" y1="66" x2="44" y2="90" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="38" y1="90" x2="94" y2="90" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+</svg>
+};
+
+const PRESET_SVGS = {
+  squat: 
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <circle cx="58" cy="26" r="8" fill="none" stroke="currentColor" stroke-width="3"/>
+  <line x1="58" y1="34" x2="54" y2="60" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="56" y1="44" x2="74" y2="54" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="56" y1="44" x2="40" y2="54" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="54" y1="60" x2="72" y2="72" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="72" y1="72" x2="68" y2="96" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="54" y1="60" x2="44" y2="78" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="44" y1="78" x2="46" y2="96" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+</svg>,
+  pushup: 
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <circle cx="28" cy="52" r="7" fill="none" stroke="currentColor" stroke-width="3"/>
+  <line x1="35" y1="56" x2="78" y2="64" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="45" y1="58" x2="38" y2="82" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="72" y1="63" x2="88" y2="82" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="30" y1="82" x2="96" y2="82" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+</svg>,
+  crunch: 
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <circle cx="34" cy="58" r="7" fill="none" stroke="currentColor" stroke-width="3"/>
+  <line x1="40" y1="62" x2="66" y2="70" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="66" y1="70" x2="84" y2="58" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="84" y1="58" x2="94" y2="78" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="50" y1="64" x2="46" y2="48" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="20" y1="84" x2="100" y2="84" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+</svg>,
+  lunge: 
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <circle cx="60" cy="24" r="8" fill="none" stroke="currentColor" stroke-width="3"/>
+  <line x1="60" y1="32" x2="58" y2="62" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="59" y1="42" x2="44" y2="56" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="59" y1="42" x2="76" y2="56" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="58" y1="62" x2="42" y2="76" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="42" y1="76" x2="42" y2="96" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="58" y1="62" x2="76" y2="80" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="76" y1="80" x2="90" y2="96" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+</svg>,
+  plank: 
+<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <circle cx="30" cy="54" r="7" fill="none" stroke="currentColor" stroke-width="3"/>
+  <line x1="37" y1="56" x2="82" y2="62" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="46" y1="58" x2="40" y2="82" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="82" y1="62" x2="96" y2="78" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <line x1="34" y1="82" x2="100" y2="82" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+</svg>
+};
 
 const SETTINGS_KEY = "hiit_settings";
 const defaultSettings = { volume: 50, lang: "zh-TW", theme: "light" };
@@ -88,9 +189,21 @@ const I18N = {
     today: "今天",
     yesterday: "昨天",
     daysAgo: " 天前",
-    stand: "站立",
+    stand: "站姿",
     lie: "躺姿",
-    prone: "俯臥",
+    prone: "趴姿",
+    kneel: "跪姿",
+    sit: "坐姿",
+    viewDemo: "查看示範",
+    tip: "口訣",
+    target: "部位",
+    posture: "姿勢",
+    refUrl: "YouTube 連結",
+    refTime: "起始秒數",
+    svgId: "動作圖示",
+    nextLabel: "下一個",
+    noTip: "", 
+    posterMove: "MOVE",
     partLeg: "腿",
     partCore: "核心",
     partUpper: "上肢",
@@ -162,6 +275,18 @@ const I18N = {
     stand: "Stand",
     lie: "Lie",
     prone: "Prone",
+    kneel: "Kneel",
+    sit: "Sit",
+    viewDemo: "View Demo",
+    tip: "Tip",
+    target: "Target",
+    posture: "Posture",
+    refUrl: "YouTube URL",
+    refTime: "Start (sec)",
+    svgId: "SVG ID",
+    nextLabel: "Next",
+    noTip: "",
+    posterMove: "MOVE",
     partLeg: "Legs",
     partCore: "Core",
     partUpper: "Upper",
@@ -247,10 +372,19 @@ function applyLanguage() {
   }
   const poseSel = document.getElementById("edit-pose");
   if (poseSel) {
-    if (poseSel.options[0]) poseSel.options[0].text = t("stand");
-    if (poseSel.options[1]) poseSel.options[1].text = t("lie");
-    if (poseSel.options[2]) poseSel.options[2].text = t("prone");
+    if (poseSel.options[0]) { poseSel.options[0].text = t("stand"); poseSel.options[0].value = "stand"; }
+    if (poseSel.options[1]) { poseSel.options[1].text = t("lie"); poseSel.options[1].value = "lie"; }
+    if (poseSel.options[2]) { poseSel.options[2].text = t("prone"); poseSel.options[2].value = "prone"; }
+    if (poseSel.options[3]) { poseSel.options[3].text = t("kneel"); poseSel.options[3].value = "kneel"; }
+    if (poseSel.options[4]) { poseSel.options[4].text = t("sit"); poseSel.options[4].value = "sit"; }
   }
+  const setTextEl = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+  setTextEl('lbl-target', t('target'));
+  setTextEl('lbl-tip', t('tip'));
+  setTextEl('lbl-refurl', t('refUrl'));
+  setTextEl('lbl-reftime', t('refTime'));
+  setTextEl('lbl-svgid', t('svgId'));
+  setTextEl('btn-demo', t('viewDemo'));
   // refresh dynamic areas
   renderPlan();
   renderHistory();
@@ -289,6 +423,12 @@ const els = {
   timerBig: document.getElementById("timer-big"),
   timerAction: document.getElementById("timer-action"),
   timerNext: document.getElementById("timer-next"),
+  timerNextPosture: document.getElementById("timer-next-posture"),
+  guidePosture: document.getElementById("guide-posture"),
+  guideTarget: document.getElementById("guide-target"),
+  guideVisual: document.getElementById("guide-visual"),
+  guideTip: document.getElementById("guide-tip"),
+  btnDemo: document.getElementById("btn-demo"),
   progressBar: document.getElementById("progress-bar"),
   btnPause: document.getElementById("btn-pause"),
   btnPlus10: document.getElementById("btn-plus10"),
@@ -309,6 +449,10 @@ const els = {
   editExerciseSec: document.getElementById("edit-exerciseSec"),
   editRestSec: document.getElementById("edit-restSec"),
   editNote: document.getElementById("edit-note"),
+  editTip: document.getElementById("edit-tip"),
+  editSvgId: document.getElementById("edit-svgId"),
+  editRefUrl: document.getElementById("edit-refUrl"),
+  editRefTime: document.getElementById("edit-refTime"),
   btnDlgCancel: document.getElementById("btn-dlg-cancel"),
   tabs: document.querySelectorAll(".tab"),
   calMonthTitle: document.getElementById("cal-month-title"),
@@ -401,8 +545,48 @@ function fmtSec(s) {
   return `${m}:${r.toString().padStart(2, "0")}`;
 }
 function poseLabel(p) {
-  const map = { stand: t("stand"), lie: t("lie"), prone: t("prone") };
-  return map[p] || p;
+  const map = { stand: t("stand"), lie: t("lie"), prone: t("prone"), kneel: t("kneel"), sit: t("sit") };
+  return map[p] || p || '';
+}
+function getPosture(a) {
+  return (a && (a.posture || a.pose)) || 'stand';
+}
+function getTarget(a) {
+  return (a && (a.target || a.part)) || 'MOVE';
+}
+function getTip(a) {
+  return (a && a.tip) || '';
+}
+function getRefUrl(a) {
+  if (!a) return '';
+  const url = (a.refUrl || '').trim();
+  if (!url) return '';
+  const t = Number(a.refTime || 0);
+  if (!t) return url;
+  try {
+    const u = new URL(url);
+    if (u.hostname.includes('youtube.com') || u.hostname.includes('youtu.be')) {
+      u.searchParams.set('t', String(Math.floor(t)));
+      return u.toString();
+    }
+  } catch (e) {}
+  return url;
+}
+function renderVisualGuide(exercise) {
+  if (!exercise) return '';
+  if (exercise.svgId && PRESET_SVGS[exercise.svgId]) {
+    return PRESET_SVGS[exercise.svgId];
+  }
+  const posture = getPosture(exercise);
+  if (posture && POSTURE_SVGS[posture]) {
+    return POSTURE_SVGS[posture];
+  }
+  const target = escapeHtml(getTarget(exercise) || 'MOVE');
+  const name = escapeHtml(exercise.name || '');
+  return <div class="poster-fallback">
+    <span class="target-tag"></span>
+    <div class="fallback-title"></div>
+  </div>;
 }
 function escapeHtml(str) {
   const d = document.createElement("div");
@@ -413,7 +597,7 @@ function totalPlanDuration() {
   let sum = 0;
   for (let i = 0; i < actions.length; i++) {
     sum += actions[i].exerciseSec + actions[i].restSec;
-    if (i < actions.length - 1 && actions[i].pose !== actions[i + 1].pose) sum += BUFFER_SEC;
+    if (i < actions.length - 1 && getPosture(actions[i]) !== getPosture(actions[i + 1])) sum += BUFFER_SEC;
   }
   return sum;
 }
@@ -544,6 +728,7 @@ function showView(name) {
   els.tabs.forEach(t => {
     t.classList.toggle("active", t.dataset.view === name);
   });
+  document.body.classList.toggle("timer-active", name === "timer");
   if (name === "history") renderHistory();
   if (name === "calendar") {
     const now = new Date();
@@ -597,7 +782,7 @@ function advance() {
   }
   if (phase === PHASE_EXERCISE) {
     if (currentIndex + 1 < actions.length) {
-      if (cur.pose !== actions[currentIndex + 1].pose) {
+      if (getPosture(cur) !== getPosture(actions[currentIndex + 1])) {
         enterPhase(currentIndex, PHASE_BUFFER);
       } else {
         enterPhase(currentIndex, PHASE_REST);
@@ -635,7 +820,8 @@ function finishWorkout() {
     actions: actions.map(a => ({
       name: a.name,
       part: a.part,
-      pose: a.pose,
+      pose: getPosture(a),
+      posture: getPosture(a),
       exerciseSec: a.exerciseSec,
       restSec: a.restSec
     }))
@@ -665,28 +851,67 @@ function updatePhaseUI() {
 }
 
 function renderTimer() {
-  const cur = actions[currentIndex] || { name: "—", exerciseSec: 0, restSec: 0 };
+  const cur = actions[currentIndex] || { name: "—", exerciseSec: 0, restSec: 0, pose: "stand" };
+  const next = actions[currentIndex + 1];
   updatePhaseUI();
   els.timerBig.textContent = fmtSec(remaining);
 
+  // 左側顯示：緩衝時顯示下一個動作
+  const guideAction = (phase === PHASE_BUFFER && next) ? next : cur;
+  const posture = getPosture(guideAction);
+  const target = getTarget(guideAction);
+
+  if (els.guidePosture) els.guidePosture.textContent = poseLabel(posture);
+  if (els.guideTarget) els.guideTarget.textContent = String(target || "MOVE").toUpperCase();
+  if (els.guideVisual) els.guideVisual.innerHTML = renderVisualGuide(guideAction);
+  if (els.guideTip) {
+    const tip = getTip(guideAction);
+    els.guideTip.textContent = tip || "";
+    els.guideTip.style.display = tip ? "block" : "none";
+  }
+  if (els.btnDemo) {
+    const url = getRefUrl(guideAction);
+    if (url) {
+      els.btnDemo.classList.remove("hidden");
+      els.btnDemo.dataset.url = url;
+    } else {
+      els.btnDemo.classList.add("hidden");
+      els.btnDemo.dataset.url = "";
+    }
+  }
+
   if (phase === PHASE_PREP) {
     els.timerAction.textContent = t("coming");
-    els.timerNext.textContent = cur ? `${t("first")}${cur.name}` : "";
+    els.timerNext.textContent = cur ? ${t("first")} : "";
   } else if (phase === PHASE_BUFFER) {
-    const next = actions[currentIndex + 1];
-    els.timerAction.textContent = next ? `${t("preparePose")}${poseLabel(next.pose)}` : "—";
-    els.timerNext.textContent = next ? `${t("next")}${next.name}` : "";
+    els.timerAction.textContent = next ? ${t("preparePose")} : "—";
+    els.timerNext.textContent = next ? ${t("next")} : "";
   } else {
     els.timerAction.textContent = cur.name;
-    els.timerNext.textContent =
-      currentIndex + 1 < actions.length ? `${t("next")}${actions[currentIndex + 1].name}` : t("last");
+    els.timerNext.textContent = next ? ${t("next")} : t("last");
+  }
+
+  // 下一個姿勢標籤（姿勢改變時強化提示）
+  if (els.timerNextPosture) {
+    if (next) {
+      const nextPosture = getPosture(next);
+      const curPosture = getPosture(cur);
+      const changed = nextPosture !== curPosture;
+      els.timerNextPosture.textContent = poseLabel(nextPosture);
+      els.timerNextPosture.classList.remove("hidden");
+      els.timerNextPosture.classList.toggle("warn", changed);
+    } else {
+      els.timerNextPosture.classList.add("hidden");
+      els.timerNextPosture.classList.remove("warn");
+      els.timerNextPosture.textContent = "";
+    }
   }
 
   // 進度條（不含準備倒數）
   let elapsed = 0;
   for (let i = 0; i < currentIndex; i++) {
     elapsed += actions[i].exerciseSec + actions[i].restSec;
-    if (i < actions.length - 1 && actions[i].pose !== actions[i + 1].pose) elapsed += BUFFER_SEC;
+    if (i < actions.length - 1 && getPosture(actions[i]) !== getPosture(actions[i + 1])) elapsed += BUFFER_SEC;
   }
   const curDuration =
     phase === PHASE_EXERCISE
@@ -700,28 +925,7 @@ function renderTimer() {
     elapsed += Math.max(0, curDuration - remaining);
   }
   const pct = totalDuration > 0 ? Math.min(100, Math.max(0, (elapsed / totalDuration) * 100)) : 0;
-  els.progressBar.style.width = `${pct}%`;
-}
-
-function tick() {
-  if (appState !== STATE_ACTIVE) return;
-  const now = Date.now();
-  let left = Math.ceil((endTime - now) / 1000);
-  if (left <= 0) {
-    remaining = 0;
-    renderTimer();
-    advance();
-    // advance() 會設定下一階段的 endTime/remaining；立刻渲染新階段
-    if (appState === STATE_ACTIVE) {
-      // 重新計算顯示，避免短暫顯示 0
-      const nextLeft = Math.ceil((endTime - Date.now()) / 1000);
-      remaining = Math.max(0, nextLeft);
-      renderTimer();
-    }
-    return;
-  }
-  remaining = left;
-  renderTimer();
+  els.progressBar.style.width = ${pct}%;
 }
 
 // ---------- 控制按鈕 ----------
@@ -747,6 +951,18 @@ els.btnPlus10.addEventListener("click", () => {
   remaining += 10;
   renderTimer();
 });
+els.btnDemo?.addEventListener("click", () => {
+  const url = els.btnDemo?.dataset?.url;
+  if (!url) return;
+  // 暫停計時再開啟連結
+  if (appState === STATE_ACTIVE) {
+    appState = STATE_PAUSED;
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    if (els.btnPause) els.btnPause.textContent = t("resume");
+  }
+  window.open(url, "_blank", "noopener,noreferrer");
+});
+
 els.btnSkip.addEventListener("click", () => {
   if (appState === STATE_IDLE || phase === PHASE_COMPLETED) return;
   if (appState === STATE_PAUSED) {
@@ -824,18 +1040,26 @@ els.btnAdd.addEventListener("click", () => openEditDialog(null));
 els.btnDlgCancel.addEventListener("click", () => els.dlgAction.close());
 els.dlgAction.addEventListener("submit", e => {
   e.preventDefault();
+  const part = els.editPart.value;
+  const targetMap = { "腿": "LEG", "核心": "CORE", "上肢": "UPPER", "全身": "FULL" };
   const data = {
     id: editActionId || Date.now().toString(),
     name: els.editName.value.trim() || "無名動作",
-    part: els.editPart.value,
+    part: part,
+    target: targetMap[part] || part || "MOVE",
     pose: els.editPose.value,
+    posture: els.editPose.value,
     exerciseSec: parseInt(els.editExerciseSec.value, 10) || 30,
     restSec: parseInt(els.editRestSec.value, 10) || 15,
-    note: els.editNote.value.trim()
+    note: els.editNote.value.trim(),
+    tip: (els.editTip?.value || "").trim(),
+    svgId: (els.editSvgId?.value || "").trim(),
+    refUrl: (els.editRefUrl?.value || "").trim(),
+    refTime: parseInt(els.editRefTime?.value || "0", 10) || 0
   };
   if (editActionId) {
     const idx = actions.findIndex(a => a.id === editActionId);
-    if (idx !== -1) actions[idx] = data;
+    if (idx !== -1) actions[idx] = { ...actions[idx], ...data };
   } else {
     actions.push(data);
   }
@@ -850,12 +1074,16 @@ function openEditDialog(index) {
   if (index !== null) {
     const a = actions[index];
     editActionId = a.id;
-    els.editName.value = a.name;
-    els.editPart.value = a.part;
-    els.editPose.value = a.pose;
-    els.editExerciseSec.value = a.exerciseSec;
-    els.editRestSec.value = a.restSec;
+    els.editName.value = a.name || "";
+    els.editPart.value = a.part || "腿";
+    els.editPose.value = getPosture(a);
+    els.editExerciseSec.value = a.exerciseSec ?? a.duration ?? 30;
+    els.editRestSec.value = a.restSec ?? a.rest ?? 15;
     els.editNote.value = a.note || "";
+    if (els.editTip) els.editTip.value = a.tip || "";
+    if (els.editSvgId) els.editSvgId.value = a.svgId || "";
+    if (els.editRefUrl) els.editRefUrl.value = a.refUrl || "";
+    if (els.editRefTime) els.editRefTime.value = a.refTime || 0;
   } else {
     els.editName.value = "";
     els.editPart.value = "腿";
@@ -863,6 +1091,10 @@ function openEditDialog(index) {
     els.editExerciseSec.value = "30";
     els.editRestSec.value = "15";
     els.editNote.value = "";
+    if (els.editTip) els.editTip.value = "";
+    if (els.editSvgId) els.editSvgId.value = "";
+    if (els.editRefUrl) els.editRefUrl.value = "";
+    if (els.editRefTime) els.editRefTime.value = "0";
   }
   els.dlgAction.showModal();
 }
