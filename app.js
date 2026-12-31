@@ -1,5 +1,5 @@
 /* ============================================================
-   居家 HIIT 間歇計時器 — app.js (黑白極簡排程儀表板)
+   INTERVAL 運動計時器 — app.js (黑白極簡排程儀表板)
    修正：倒數計時不會自動更新的問題
    新增：開始前倒數時間（可自訂）
    零外部框架、零建置工具
@@ -27,7 +27,7 @@ let settings = loadSettings();
 
 const I18N = {
   "zh-TW": {
-    appTitle: "HIIT 計時器",
+    appTitle: "INTERVAL ｜ 運動計時器",
     settings: "設定",
     tabPlan: "計畫",
     tabTimer: "計時",
@@ -98,7 +98,7 @@ const I18N = {
     notePlaceholder: "選填"
   },
   en: {
-    appTitle: "HIIT Timer",
+    appTitle: "INTERVAL ｜ Exercise Timer",
     settings: "Settings",
     tabPlan: "Plan",
     tabTimer: "Timer",
@@ -874,7 +874,7 @@ els.btnExport.addEventListener("click", () => {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `hiit_backup_${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `interval_backup_${new Date().toISOString().slice(0, 10)}.json`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
@@ -957,11 +957,11 @@ settingsEls.dark?.addEventListener("change", (e) => {
 });
 
 settingsEls.report?.addEventListener("click", () => {
-  const subject = encodeURIComponent("HIIT Timer Error Report");
+  const subject = encodeURIComponent("INTERVAL Error Report");
   const body = encodeURIComponent(
     `Issue description:\n\n` +
     `---\n` +
-    `App: HIIT Timer MVP\n` +
+    `App: INTERVAL\n` +
     `Time: ${new Date().toISOString()}\n` +
     `Lang: ${settings.lang}\n` +
     `Theme: ${settings.theme}\n` +

@@ -1,9 +1,9 @@
 /* ============================================================
-   居家 HIIT 間歇計時器 — Service Worker (MVP)
+   INTERVAL 運動計時器 — Service Worker (MVP)
    最簡離線快取：首次造訪後快取核心檔案，離線也可開啟。
    ============================================================ */
 
-const CACHE_NAME = "hiit-mvp-v2";
+const CACHE_NAME = "interval-v3";
 const ASSETS = [
   "./",
   "./index.html",
