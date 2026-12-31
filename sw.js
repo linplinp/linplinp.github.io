@@ -3,7 +3,7 @@
    最簡離線快取：首次造訪後快取核心檔案，離線也可開啟。
    ============================================================ */
 
-const CACHE_NAME = "interval-v3";
+const CACHE_NAME = "interval-v4";
 const ASSETS = [
   "./",
   "./index.html",

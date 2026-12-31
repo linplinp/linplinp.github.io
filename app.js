@@ -22,7 +22,7 @@ const STATE_PAUSED = "PAUSED";
 const BUFFER_SEC = 6;
 
 const POSTURE_SVGS = {
-  stand: 
+  stand: `
 <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <circle cx="60" cy="22" r="8" fill="none" stroke="currentColor" stroke-width="3"/>
   <line x1="60" y1="30" x2="60" y2="68" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
@@ -30,8 +30,8 @@ const POSTURE_SVGS = {
   <line x1="60" y1="42" x2="80" y2="58" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
   <line x1="60" y1="68" x2="48" y2="98" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
   <line x1="60" y1="68" x2="72" y2="98" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-</svg>,
-  lie: 
+</svg>`,
+  lie: `
 <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <circle cx="28" cy="60" r="7" fill="none" stroke="currentColor" stroke-width="3"/>
   <line x1="35" y1="62" x2="78" y2="62" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
@@ -39,8 +39,8 @@ const POSTURE_SVGS = {
   <line x1="50" y1="62" x2="42" y2="78" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
   <line x1="70" y1="62" x2="74" y2="80" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
   <line x1="20" y1="84" x2="100" y2="84" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-</svg>,
-  prone: 
+</svg>`,
+  prone: `
 <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <circle cx="28" cy="52" r="7" fill="none" stroke="currentColor" stroke-width="3"/>
   <line x1="35" y1="55" x2="78" y2="58" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
@@ -48,8 +48,8 @@ const POSTURE_SVGS = {
   <line x1="70" y1="58" x2="84" y2="78" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
   <line x1="38" y1="78" x2="84" y2="78" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
   <line x1="78" y1="58" x2="96" y2="66" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-</svg>,
-  kneel: 
+</svg>`,
+  kneel: `
 <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <circle cx="58" cy="26" r="8" fill="none" stroke="currentColor" stroke-width="3"/>
   <line x1="58" y1="34" x2="58" y2="66" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
@@ -59,8 +59,8 @@ const POSTURE_SVGS = {
   <line x1="50" y1="86" x2="72" y2="86" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
   <line x1="58" y1="66" x2="72" y2="86" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
   <line x1="40" y1="92" x2="82" y2="92" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-</svg>,
-  sit: 
+</svg>`,
+  sit: `
 <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <circle cx="52" cy="28" r="8" fill="none" stroke="currentColor" stroke-width="3"/>
   <line x1="52" y1="36" x2="52" y2="66" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
@@ -69,11 +69,11 @@ const POSTURE_SVGS = {
   <line x1="78" y1="66" x2="88" y2="90" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
   <line x1="52" y1="66" x2="44" y2="90" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
   <line x1="38" y1="90" x2="94" y2="90" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-</svg>
+</svg>`
 };
 
 const PRESET_SVGS = {
-  squat: 
+  squat: `
 <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <circle cx="58" cy="26" r="8" fill="none" stroke="currentColor" stroke-width="3"/>
   <line x1="58" y1="34" x2="54" y2="60" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
@@ -83,16 +83,16 @@ const PRESET_SVGS = {
   <line x1="72" y1="72" x2="68" y2="96" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
   <line x1="54" y1="60" x2="44" y2="78" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
   <line x1="44" y1="78" x2="46" y2="96" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-</svg>,
-  pushup: 
+</svg>`,
+  pushup: `
 <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <circle cx="28" cy="52" r="7" fill="none" stroke="currentColor" stroke-width="3"/>
   <line x1="35" y1="56" x2="78" y2="64" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
   <line x1="45" y1="58" x2="38" y2="82" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
   <line x1="72" y1="63" x2="88" y2="82" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
   <line x1="30" y1="82" x2="96" y2="82" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-</svg>,
-  crunch: 
+</svg>`,
+  crunch: `
 <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <circle cx="34" cy="58" r="7" fill="none" stroke="currentColor" stroke-width="3"/>
   <line x1="40" y1="62" x2="66" y2="70" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
@@ -100,8 +100,8 @@ const PRESET_SVGS = {
   <line x1="84" y1="58" x2="94" y2="78" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
   <line x1="50" y1="64" x2="46" y2="48" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
   <line x1="20" y1="84" x2="100" y2="84" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-</svg>,
-  lunge: 
+</svg>`,
+  lunge: `
 <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <circle cx="60" cy="24" r="8" fill="none" stroke="currentColor" stroke-width="3"/>
   <line x1="60" y1="32" x2="58" y2="62" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
@@ -111,15 +111,15 @@ const PRESET_SVGS = {
   <line x1="42" y1="76" x2="42" y2="96" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
   <line x1="58" y1="62" x2="76" y2="80" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
   <line x1="76" y1="80" x2="90" y2="96" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-</svg>,
-  plank: 
+</svg>`,
+  plank: `
 <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <circle cx="30" cy="54" r="7" fill="none" stroke="currentColor" stroke-width="3"/>
   <line x1="37" y1="56" x2="82" y2="62" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
   <line x1="46" y1="58" x2="40" y2="82" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
   <line x1="82" y1="62" x2="96" y2="78" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
   <line x1="34" y1="82" x2="100" y2="82" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-</svg>
+</svg>`
 };
 
 const SETTINGS_KEY = "hiit_settings";
@@ -583,10 +583,10 @@ function renderVisualGuide(exercise) {
   }
   const target = escapeHtml(getTarget(exercise) || 'MOVE');
   const name = escapeHtml(exercise.name || '');
-  return <div class="poster-fallback">
-    <span class="target-tag"></span>
-    <div class="fallback-title"></div>
-  </div>;
+  return `<div class="poster-fallback">
+    <span class="target-tag">${target}</span>
+    <div class="fallback-title">${name}</div>
+  </div>`;
 }
 function escapeHtml(str) {
   const d = document.createElement("div");
@@ -882,13 +882,13 @@ function renderTimer() {
 
   if (phase === PHASE_PREP) {
     els.timerAction.textContent = t("coming");
-    els.timerNext.textContent = cur ? ${t("first")} : "";
+    els.timerNext.textContent = cur ? `${t("first")}${cur.name}` : "";
   } else if (phase === PHASE_BUFFER) {
-    els.timerAction.textContent = next ? ${t("preparePose")} : "—";
-    els.timerNext.textContent = next ? ${t("next")} : "";
+    els.timerAction.textContent = next ? `${t("preparePose")}${poseLabel(getPosture(next))}` : "—";
+    els.timerNext.textContent = next ? `${t("next")}${next.name}` : "";
   } else {
     els.timerAction.textContent = cur.name;
-    els.timerNext.textContent = next ? ${t("next")} : t("last");
+    els.timerNext.textContent = next ? `${t("next")}${next.name}` : t("last");
   }
 
   // 下一個姿勢標籤（姿勢改變時強化提示）
@@ -925,7 +925,7 @@ function renderTimer() {
     elapsed += Math.max(0, curDuration - remaining);
   }
   const pct = totalDuration > 0 ? Math.min(100, Math.max(0, (elapsed / totalDuration) * 100)) : 0;
-  els.progressBar.style.width = ${pct}%;
+  els.progressBar.style.width = `${pct}%`;
 }
 
 // ---------- 控制按鈕 ----------
