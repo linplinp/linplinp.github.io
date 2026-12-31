@@ -3,13 +3,16 @@
    最簡離線快取：首次造訪後快取核心檔案，離線也可開啟。
    ============================================================ */
 
-const CACHE_NAME = "hiit-mvp-v1";
+const CACHE_NAME = "hiit-mvp-v2";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
-  "./manifest.json"
+  "./manifest.json",
+  "./image/icon-512.png",
+  "./image/icon-1024.png",
+  "./image/gear-svgrepo-com.svg"
 ];
 
 // 安裝：快取核心資源
