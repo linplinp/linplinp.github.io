@@ -1,0 +1,414 @@
+/* ============================================================
+   居家 HIIT 間歇計時器 — 黑白極簡排程儀表板
+   移除圓角、移除副標題解說、單一體化介面
+   ============================================================ */
+:root {
+  --bg: #ffffff;
+  --surface: #f7f7f7;
+  --card: #ffffff;
+  --text: #111111;
+  --muted: #666666;
+  --border: #cccccc;
+  --line: #e5e5e5;
+  --accent: #000000;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.4;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+body {
+  padding-bottom: 70px;
+}
+
+/* 頂部標題 */
+header {
+  padding: 20px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* 標籤列（一體導覽） */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+.tab {
+  flex: 1;
+  padding: 14px 8px;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  background: var(--surface);
+}
+
+/* 視圖 */
+.view {
+  display: none;
+  padding: 16px;
+  gap: 16px;
+}
+.view.active {
+  display: block;
+}
+
+/* 面板（無圓角） */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 16px;
+}
+.panel h2,
+.panel h3 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* 課表列表 */
+.plan-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.plan-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  cursor: pointer;
+}
+.plan-item:hover {
+  background: var(--surface);
+}
+.plan-item .name {
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+.plan-item .meta {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* 表單（無圓角） */
+.form-group {
+  margin-bottom: 12px;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 1rem;
+  font-family: inherit;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+dialog {
+  border: 1px solid var(--border);
+  border-radius: 0;
+  padding: 0;
+  background: var(--card);
+  width: min(92vw, 400px);
+  max-height: 90vh;
+  overflow: auto;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+dialog h3 {
+  margin: 0 0 16px;
+  padding: 16px 16px 0;
+  font-size: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+dialog form {
+  padding: 0 16px 16px;
+}
+
+/* 計時器 */
+.timer-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px 0;
+}
+.phase {
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.big-time {
+  font-size: clamp(2.5rem, 18vw, 6rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  margin: 4px 0;
+}
+.action-name {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+.next-action {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.timer-progress {
+  width: 100%;
+  height: 4px;
+  background: var(--line);
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+#progress-bar {
+  height: 100%;
+  background: var(--accent);
+  width: 100%;
+}
+
+.timer-controls {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+button {
+  border: 1px solid var(--border);
+  border-radius: 0;
+  padding: 12px 18px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  background: var(--card);
+  color: var(--text);
+}
+button:hover {
+  background: var(--surface);
+}
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.btn-primary:hover {
+  background: #111;
+}
+
+/* 紀錄 */
+.summary-card {
+  border: 1px solid var(--border);
+  padding: 14px;
+  background: var(--card);
+  margin-bottom: 16px;
+}
+.summary-card .label {
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.summary-card .value {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-top: 4px;
+}
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+.history-item .title {
+  font-weight: 800;
+}
+.history-item .sub {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.history-item .duration {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+/* 月曆 */
+.calendar-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+}
+.cal-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+}
+.cal-nav button {
+  padding: 6px 10px;
+  font-size: 0.85rem;
+}
+.cal-week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  margin-bottom: 6px;
+}
+.cal-week div {
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 6px 0;
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+.cal-day {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 0.85rem;
+  cursor: pointer;
+  position: relative;
+}
+.cal-day:hover {
+  background: var(--surface);
+}
+.cal-day.today {
+  font-weight: 800;
+  background: var(--surface);
+}
+.cal-day.has-record {
+  font-weight: 800;
+}
+.cal-day.has-record::after {
+  content: "";
+  position: absolute;
+  bottom: 7px;
+  width: 4px;
+  height: 4px;
+  background: var(--accent);
+}
+.cal-day.empty {
+  background: transparent;
+  border: none;
+  cursor: default;
+}
+.cal-day.selected {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* 空狀態 */
+.empty-state {
+  text-align: center;
+  padding: 40px 16px;
+  color: var(--muted);
+}
+.empty-state p {
+  font-size: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.hidden {
+  display: none;
+}
+
+/* 焦點 */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* 手機橫向 */
+@media (orientation: landscape) and (max-height: 500px) {
+  .big-time {
+    font-size: clamp(1.5rem, 12vw, 3rem);
+  }
+  .timer-display {
+    padding: 8px 0;
+  }
+}

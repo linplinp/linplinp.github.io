@@ -1,0 +1,17 @@
+{
+  "name": "間歇計時器",
+  "short_name": "間歇計時器",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#38bdf8",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' fill='%230f172a'/%3E%3Ccircle cx='512' cy='512' r='400' fill='%2338bdf8'/%3E%3Cpath d='M512 300c-40 0-80 20-110 55l-60 70c-10 10-10 25 0 35l100 100c10 10 25 10 35 0l160-160c10-10 10-25 0-35l-60-70c-30-35-70-55-110-55zM512 700c-40 0-80-20-110-55l-60-70c-10-10-25-10-35 0l-100 100c-10 10-10 25 0 35l160 160c10 10 25 10 35 0l60-70c30-35 70-55 110-55s80 20 110 55l60 70c10 10 10 25 0 35l-100 100c-10 10-25 10-35 0l-160-160c-10-10-25-10-35 0z' fill='%230f172a'/%3E%3C/svg%3E",
+      "sizes": "1024x1024",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
